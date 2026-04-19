@@ -1,0 +1,594 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte Villa Chiang Mai</title>
+    <link  rel="logo icon" class="icon-logo" href="https://scontent.fbkk9-3.fna.fbcdn.net/v/t39.30808-1/650884551_1541798427953571_8833308537111546766_n.jpg?stp=c191.191.1666.1666a_dst-jpg_s200x200_tt6&_nc_cat=105&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeGz0TyLjgC-jLxmSuD9LzDVQmGMAi4R6VVCYYwCLhHpVR9VIZXR8NzCMwJ9R5eaKH6VKtv7lVUzhaGeSMuDWKPI&_nc_ohc=ScgaaoSargcQ7kNvwE0q6PM&_nc_oc=AdpEd0eWDCl2p7RMReLTkkYjs9MA9aeMNuNp9mBxlbxXLq__3tlCkMqhG2x6FGuy9zRsXB-XArEKU87YkLH1EMfO&_nc_zt=24&_nc_ht=scontent.fbkk9-3.fna&_nc_gid=PfAVDvXL39Z5aSut_Bgsrw&_nc_ss=7a3a8&oh=00_Af02r5Vh-_IXgXMcrz6S0CWDAvmiQEb85ksXsCzefzuGxg&oe=69E8DE9B">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #00a2d3;
+            --secondary-color: #f9f9f9;
+            --text-color: #333;
+            --font-family: 'Roboto', sans-serif;
+        }
+        .slide {
+            transition: color 0.3s ease;
+        }
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            width: 100%;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+        .icon-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 500px;
+        }
+        .container {
+            max-width: 100%;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .home-page{
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background-color: rgba(0, 200, 255, 0.392);
+            padding: 15px 17px;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-decoration: none;
+            border-color: #007a9c;
+            border: 3px solid #007a9c;
+            cursor: pointer;
+        }
+        .icon-backtotop {
+            color: #fff;
+            font-size: 24px;
+        }
+        .home-page:hover, .home-page:focus{
+            background-color: #007a9c;
+            border-color: #00a2d3;
+            color: #000000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        /* header */
+        header{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 50px;
+            background-color: rgb(231, 249, 255);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            height: 50px;
+        }
+        .header{
+            display: flex;
+            align-items: center;
+            width: auto;
+            height: 50px;
+        }
+        .menu-header ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+        }
+        ul li a {
+            text-decoration: none;
+            color: #00a2d3;
+            font-weight: bold;
+        }
+        .logo-header {
+            width: 50px;
+            height: 50px;
+            border-radius: 500px;
+
+        }
+        .title-header {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 0 0 10px ;
+            object-fit: cover;
+        }
+        .imgheader {
+            box-shadow: 0 4px 8px rgba(0, 0, 0);
+            border-radius: 0px 0px 20px 20px;
+            margin-bottom: 7%;
+        }
+        .popup-menu {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            display: none;
+        }
+        .popup-menu:hover {
+            background-color: #007a9c;
+        }
+
+        /* Main */
+        section {
+            margin-top: 20px;
+            padding: 20px 50px;
+        }        
+        .slidebar-promote {
+            position: relative;
+            margin-top: 20px;
+        }
+        .slidebar-btn {
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .slidebar-btn:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        .slide-popup {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        .slide-popup ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .slide-popup ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+        .slideright-close-promote {
+            position: relative;
+            background-color: transparent;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #333;
+            top: 10px;
+            right: 10px;
+            display: none;
+        }   
+        .slideright-close-promote:hover {
+            color: #007a9c;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 20px;
+            text-align: center;
+            display: grid;
+            place-items: center;
+        }   
+        .text-footer {
+            font-size: 18px;
+            line-height: 1.5;
+            
+        }
+
+        /* slide img bar  */
+        .slidehome {
+            overflow: hidden;
+            position: relative;
+            height: auto;
+            background: linear-gradient(to bottom, rgba(0, 157, 255, 0.7), rgba(204, 251, 255, 1), #fff);
+        }
+        .slidehome-bar {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+
+        }
+        .slidehome-bar img {
+            width: 100%;
+            height: 654px;
+            object-fit: cover;
+
+        }
+        .slideimg-left, .slideimg-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.509);
+            color: #fff;
+            border: none;
+            padding: 18px 20px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .slideimg-left:hover, .slideimg-right:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .slideimg-left {
+            left: 20px;
+        }
+        .slideimg-right {
+            right: 20px;
+        }
+
+        /* Animation */
+        .home-page {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .slideright-close-promote:hover {
+            animation: show-right-close-promote 0.5s;
+        }
+
+        .slide-right {
+            animation: show-right-close-promote 0.5s;
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease-out forwards;
+        }
+        .slide-down {
+            animation: slideDown 0.5s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes show-right{
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header{
+                flex-direction: column;
+                height: auto;
+            }
+            section {
+                flex-direction: column;
+                padding: 0px 20px 20px 20px;
+            }
+            .header {
+                margin-left: 10px;
+                width: 100%;
+                justify-content: space-between;
+            }
+            .menu-header ul {
+                margin-bottom: 10px;
+                display: none;
+            }
+            .popup-menu {
+                display: block;
+                margin-right: 2%;
+            }
+            .slidehome {
+                height: auto;
+            }
+             .title-header {
+                font-size: 20px;
+                margin-left: 5px;
+                height: auto;
+            }
+            .slidehome-bar img {
+                height: 500px;
+                width: 100%;
+            }
+            
+
+        }
+        @media (max-width: 800px) {
+            header{
+                padding: 10px 10px;
+            }
+            .menu-header ul {
+                gap: 5px;
+                font-size: 14px;
+            }
+             .title-header {
+                font-size: 20px;
+                margin-left: 5px;
+             }
+        }
+
+        @media (max-width: 600px) {
+            .slidehome-bar img {
+                height: 400px;
+                width: 100%;
+            }
+        }
+        @media (max-width: 425px) {
+            header{
+                padding: 10px 10px;
+            }
+             .title-header {
+                font-size: 18px;
+                margin-left: 5px;
+                display: none;
+            }
+            .menu-header ul {
+                gap: 5px;
+                font-size: 12px;
+            }
+            .slidehome-bar img {
+                height: 300px;
+                width: 100%;
+            }
+        }
+        @media (max-width: 320px) {
+            .slidehome-bar img {
+                height: 250px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 1700px) {
+            .slidehome-bar img {
+                height: 654px;
+                width: 100%;
+            }
+        }
+        @media (max-width: 1800px) {
+            .slidehome-bar img {
+                height: 750px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <header>
+            <div class="header">
+                <img class="logo-header" src="https://scontent.fbkk9-3.fna.fbcdn.net/v/t39.30808-1/650884551_1541798427953571_8833308537111546766_n.jpg?stp=c191.191.1666.1666a_dst-jpg_s200x200_tt6&_nc_cat=105&ccb=1-7&_nc_sid=2d3e12&_nc_eui2=AeGz0TyLjgC-jLxmSuD9LzDVQmGMAi4R6VVCYYwCLhHpVR9VIZXR8NzCMwJ9R5eaKH6VKtv7lVUzhaGeSMuDWKPI&_nc_ohc=ScgaaoSargcQ7kNvwE0q6PM&_nc_oc=AdpEd0eWDCl2p7RMReLTkkYjs9MA9aeMNuNp9mBxlbxXLq__3tlCkMqhG2x6FGuy9zRsXB-XArEKU87YkLH1EMfO&_nc_zt=24&_nc_ht=scontent.fbkk9-3.fna&_nc_gid=PfAVDvXL39Z5aSut_Bgsrw&_nc_ss=7a3a8&oh=00_Af02r5Vh-_IXgXMcrz6S0CWDAvmiQEb85ksXsCzefzuGxg&oe=69E8DE9B" alt="Logo">
+                <p class="title-header">Monte Villa Chiang Mai</p>
+                <button id="popup-menu" class="popup-menu"><i class="fas fa-bars"></i></button>
+            </div>
+            <div class="menu-header">
+                <ul>
+                    <li><a href="#home" class="slide"><i class="fas fa-home" style="margin-right: 5px;"></i>Home</a></li>
+                    <li><a href="#about" class="slide"><i class="fas fa-info-circle" style="margin-right: 5px;"></i> About</a></li>
+                    <li><a href="#services" class="slide"><i class="fas fa-cogs" style="margin-right: 5px;"></i> Services</a></li>
+                    <li><a href="#contact" class="slide"><i class="fas fa-phone" style="margin-right: 5px;"></i> Contact</a></li>
+                </ul>
+            </div>
+        </header>
+        <div class="home-page" style="display: none;" id="home-page"><i class="fa-solid fa-angle-up icon-backtotop"></i></div>
+            <div class="slidehome" id="home">
+                <div class="slidehome-bar">
+                    <img id="slidehome-img" class="imgheader" src="https://scontent.fbkk8-4.fna.fbcdn.net/v/t39.30808-6/651169370_1542073611259386_5786118509027840800_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeFc3LL41BkzEkuqKM5JBKG-hmh2VeqFzT-GaHZV6oXNPxLF8pCzte7bAK6zR10w5QFtWYPxrbITJ93UYHIOI82n&_nc_ohc=MejFh5UobBwQ7kNvwE8MKHb&_nc_oc=Adox3JY6rBNZ6qBnCN-vPx_KTbD-LFbqX8h9kX9f6nZSYFlaGOg-zsCO2wxPvUbOhDinc975b4wU_7lf9IJQHRAd&_nc_zt=23&_nc_ht=scontent.fbkk8-4.fna&_nc_gid=0XBL7bjatly13Cs552IaQQ&_nc_ss=7a3a8&oh=00_Af3Vf48WILkM3ZiYH_joR48unoa7qIuDq2yBVc5wGAeoFg&oe=69E8D4EF" alt="Header Image">
+                    <img id="slidehome-img" class="imgheader" src="https://scontent.fbkk8-4.fna.fbcdn.net/v/t39.30808-6/651169370_1542073611259386_5786118509027840800_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeFc3LL41BkzEkuqKM5JBKG-hmh2VeqFzT-GaHZV6oXNPxLF8pCzte7bAK6zR10w5QFtWYPxrbITJ93UYHIOI82n&_nc_ohc=MejFh5UobBwQ7kNvwE8MKHb&_nc_oc=Adox3JY6rBNZ6qBnCN-vPx_KTbD-LFbqX8h9kX9f6nZSYFlaGOg-zsCO2wxPvUbOhDinc975b4wU_7lf9IJQHRAd&_nc_zt=23&_nc_ht=scontent.fbkk8-4.fna&_nc_gid=0XBL7bjatly13Cs552IaQQ&_nc_ss=7a3a8&oh=00_Af3Vf48WILkM3ZiYH_joR48unoa7qIuDq2yBVc5wGAeoFg&oe=69E8D4EF" alt="Header Image">
+                    <img id="slidehome-img" class="imgheader" src="https://scontent.fbkk8-4.fna.fbcdn.net/v/t39.30808-6/651169370_1542073611259386_5786118509027840800_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeFc3LL41BkzEkuqKM5JBKG-hmh2VeqFzT-GaHZV6oXNPxLF8pCzte7bAK6zR10w5QFtWYPxrbITJ93UYHIOI82n&_nc_ohc=MejFh5UobBwQ7kNvwE8MKHb&_nc_oc=Adox3JY6rBNZ6qBnCN-vPx_KTbD-LFbqX8h9kX9f6nZSYFlaGOg-zsCO2wxPvUbOhDinc975b4wU_7lf9IJQHRAd&_nc_zt=23&_nc_ht=scontent.fbkk8-4.fna&_nc_gid=0XBL7bjatly13Cs552IaQQ&_nc_ss=7a3a8&oh=00_Af3Vf48WILkM3ZiYH_joR48unoa7qIuDq2yBVc5wGAeoFg&oe=69E8D4EF" alt="Header Image">
+                    <img id="slidehome-img" class="imgheader" src="https://scontent.fbkk8-4.fna.fbcdn.net/v/t39.30808-6/651169370_1542073611259386_5786118509027840800_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeFc3LL41BkzEkuqKM5JBKG-hmh2VeqFzT-GaHZV6oXNPxLF8pCzte7bAK6zR10w5QFtWYPxrbITJ93UYHIOI82n&_nc_ohc=MejFh5UobBwQ7kNvwE8MKHb&_nc_oc=Adox3JY6rBNZ6qBnCN-vPx_KTbD-LFbqX8h9kX9f6nZSYFlaGOg-zsCO2wxPvUbOhDinc975b4wU_7lf9IJQHRAd&_nc_zt=23&_nc_ht=scontent.fbkk8-4.fna&_nc_gid=0XBL7bjatly13Cs552IaQQ&_nc_ss=7a3a8&oh=00_Af3Vf48WILkM3ZiYH_joR48unoa7qIuDq2yBVc5wGAeoFg&oe=69E8D4EF" alt="Header Image">
+                    <img id="slidehome-img" class="imgheader" src="https://scontent.fbkk8-4.fna.fbcdn.net/v/t39.30808-6/651169370_1542073611259386_5786118509027840800_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeFc3LL41BkzEkuqKM5JBKG-hmh2VeqFzT-GaHZV6oXNPxLF8pCzte7bAK6zR10w5QFtWYPxrbITJ93UYHIOI82n&_nc_ohc=MejFh5UobBwQ7kNvwE8MKHb&_nc_oc=Adox3JY6rBNZ6qBnCN-vPx_KTbD-LFbqX8h9kX9f6nZSYFlaGOg-zsCO2wxPvUbOhDinc975b4wU_7lf9IJQHRAd&_nc_zt=23&_nc_ht=scontent.fbkk8-4.fna&_nc_gid=0XBL7bjatly13Cs552IaQQ&_nc_ss=7a3a8&oh=00_Af3Vf48WILkM3ZiYH_joR48unoa7qIuDq2yBVc5wGAeoFg&oe=69E8D4EF" alt="Header Image">
+                </div>
+                <button class="slideimg-left" id="slideimg-left"><i class="fa-solid fa-angle-left"></i></button>
+                <button class="slideimg-right" id="slideimg-right"><i class="fa-solid fa-angle-right"></i></button>
+            </div>
+            <!-- Main -->
+            <section id="about" class="fade-in">
+            <h1 class="title-text">Welcome to Monte Villa Chiang Mai</h1>
+                <div class="slidebar-promote" id="slidebar-promote">
+                    <div class="promote-popup" id="promote-popup">
+                        <div class="slideup-title-promote slide-up" id="slideup-title-promote" style="display: none;">
+                            <p class="title-promote" id="title-promote">💦 Songkran Special Deal! 💦</p>
+                        </div>
+                        <button id="slidebar-btn" class="slidebar-btn" style="width: 400px;">
+                            <img class="slidebar-imgpromote" src="https://scontent.fbkk8-4.fna.fbcdn.net/v/t39.30808-6/651169370_1542073611259386_5786118509027840800_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeFc3LL41BkzEkuqKM5JBKG-hmh2VeqFzT-GaHZV6oXNPxLF8pCzte7bAK6zR10w5QFtWYPxrbITJ93UYHIOI82n&_nc_ohc=MejFh5UobBwQ7kNvwE8MKHb&_nc_oc=Adox3JY6rBNZ6qBnCN-vPx_KTbD-LFbqX8h9kX9f6nZSYFlaGOg-zsCO2wxPvUbOhDinc975b4wU_7lf9IJQHRAd&_nc_zt=23&_nc_ht=scontent.fbkk8-4.fna&_nc_gid=0XBL7bjatly13Cs552IaQQ&_nc_ss=7a3a8&oh=00_Af3Vf48WILkM3ZiYH_joR48unoa7qIuDq2yBVc5wGAeoFg&oe=69E8D4EF" alt="Header Image">
+                        </button>
+                        <button id="slideright-close-promote" class="slideright-close-promote slide-right" style="display: none;">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
+                        <div id="slidedown-popup" class="slidedown-popup slide-down" style="display: none;">
+                            <ul>
+                                <li>✨ จอง 2 คืน ลดทันที 5% ✨</li>
+                                <li>หยุดยาวนี้มาเช็กอินความฟินกันที่ “Dream Living Chiang Mai”</li>
+                                <li>🏖️🏖️ ราคาเริ่มต้น 🏖️🏖️</li>
+                                <li>8,900 บาท/คืน สำหรับ 10 ท่าน</li>
+                                <li>*พักสูงสุด 15 ท่าน</li>
+                                <li>📍 ติดต่อจองห้องพัก 📍</li>
+                                <li>☎️ : 093-2904046 , 093-2942567</li>
+                                <li>FB : Monte Villa Chiang Mai </li>
+                                <li>#พูลวิลล่าเชียงใหม่ #ดรีมลิฟวิ่ง #dreamliving #มอนเต้วิลล่า #บ้านพักเชียงใหม่ #ที่พักเชียงใหม่ #พูลวิลล่าใกล้เมือง #poolvillaเชียงใหม่ #พูลวิลล่าใกล้ฉัน #SongkranFestival #Staycation #MinimalStyle #ที่พักเชียงใหม่ #ปี๋ใหม่เมือง #สงกรานต์เจียงใหม่ #แอ่วปี๋ใหม่เมือง #สรงน้ำพระปี๋ใหม่เมือง #จาวเจียงใหม่ #ม่วนอกม่วนใจ๋ #รดน้ำดำหัว</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+        <!-- FooterFooter -->
+        <footer>
+            <p class="text-footer">ราคาเริ่มต้น 7,900฿
+                ติดต่อ 093-2904046, 099-1400055
+                !โอนบัญชีบริษัทเท่านั้น!
+            </p>
+
+        </footer>
+    </div>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.slide').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70, // Adjust for header height
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+            // Show "Back to Top" button on scroll
+        const homePageButton = document.getElementById('home-page');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 700) {
+                homePageButton.style.display = 'block';
+            } else {
+                homePageButton.style.display = 'none';
+            }
+        });
+        // Scroll to top when "Back to Top" button is clicked
+        homePageButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        // Toggle mobile menu
+        const menuToggle = document.getElementById('popup-menu');
+        const menuHeader = document.querySelector('.menu-header ul');
+        menuToggle.addEventListener('click', () => {
+            if (menuHeader.style.display === 'flex') {
+                menuHeader.style.display = 'none';
+            } else {
+                menuHeader.style.display = 'flex';
+                menuHeader.style.flexDirection = 'column';
+                menuHeader.style.gap = '10px';
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.menu-header ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    menuHeader.style.display = 'none';
+                }
+            });
+        });
+
+        // Slide image bar controls
+        const slideHomeBar = document.querySelector('.slidehome-bar');
+        const slideImages = document.querySelectorAll('.slidehome-bar img');
+        let currentSlide = 0;
+        document.getElementById('slideimg-left').addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slideImages.length) % slideImages.length;
+            slideHomeBar.style.transform = `translateX(-${currentSlide * 100}%)`;
+        });
+        document.getElementById('slideimg-right').addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slideImages.length;
+            slideHomeBar.style.transform = `translateX(-${currentSlide * 100}%)`;
+        });
+        // Auto-slide functionality
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slideImages.length;
+            slideHomeBar.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }, 5000); // Change slide every 5 seconds
+
+            // Slidebar promote controls
+        const slidebarBtn = document.getElementById('slidebar-btn');
+        const slidedownPopup = document.getElementById('slidedown-popup');
+        const slideupTitlePromote = document.getElementById('slideup-title-promote');
+        slidebarBtn.addEventListener('click', () => {
+            if (slidedownPopup.style.display === 'block') {
+                slidedownPopup.style.display = 'none';
+                slideupTitlePromote.style.display = 'none';
+            } else {
+                slidedownPopup.style.display = 'block';
+                slideupTitlePromote.style.display = 'block';
+            }
+        });
+        const sliderightClosePromote = document.getElementById('slideright-close-promote');
+        sliderightClosePromote.addEventListener('click', () => {
+            slidedownPopup.style.display = 'none';
+            slideupTitlePromote.style.display = 'none';
+        });
+        // Show close button when popup is visible
+        slidebarBtn.addEventListener('click', () => {
+            if (slidedownPopup.style.display === 'block') {
+                sliderightClosePromote.style.display = 'block';
+            } else {
+                sliderightClosePromote.style.display = 'none';
+            }
+        });
+        // Hide close button when popup is closed
+        sliderightClosePromote.addEventListener('click', () => {
+            sliderightClosePromote.style.display = 'none';
+        });
+        // Hide popup when clicking outside of it
+        document.addEventListener('click', (e) => {
+            if (!slidebarBtn.contains(e.target) && !slidedownPopup.contains(e.target)) {
+                slidedownPopup.style.display = 'none';
+                slideupTitlePromote.style.display = 'none';
+                sliderightClosePromote.style.display = 'none';
+            }
+        });
+        
+        // Animation for "Back to Top" button
+        homePageButton.addEventListener('click', () => {
+            homePageButton.classList.add('fade-in');
+            setTimeout(() => {
+                homePageButton.classList.remove('fade-in');
+            }, 1000); // Remove animation class after it finishes
+        });
+
+
+    </script>
+</body>
+</html>
